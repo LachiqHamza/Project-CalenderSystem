@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package lists;
+
+option java_multiple_files = true;
+option java_package = "com.etude.grpc";
+option java_outer_classname = "ListsProto";
+
+message SurveyIdRequest {
+  int64 surveyId = 1;
+}
+
+message ListsResponse {
+  repeated int64 listIds = 1;
+}
+
+service ListsService {
+  rpc GetListsBySurveyId(SurveyIdRequest) returns (ListsResponse);
+}

@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package com.etude.grpc;
+
+// Where the generated Java files will be created
+option java_multiple_files = true;
+option java_package = "com.etude.grpc";
+option java_outer_classname = "SurveyProto";
+
+service SurveyService {
+  // Unary request/reply example
+  rpc GetSurvey (SurveyRequest) returns (SurveyResponse);
+}
+
+message SurveyRequest {
+  int32 surveyId = 1;
+}
+
+message SurveyResponse {
+  int32 surveyId = 1;
+  string title = 2;
+  string description = 3;
+}
